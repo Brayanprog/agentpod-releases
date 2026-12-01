@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentPod — a sealed Linux machine, one per agent</title>
+<meta name="description" content="AgentPod boots a sealed Linux machine on your Mac for each AI agent: 89 MCP tools, one-shot jobs and hash-verified snapshots. No account, no cloud.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AgentPod — a sealed Linux machine, one per agent">
+<meta property="og:description" content="A real Linux computer for every agent you run, sealed on your Mac. 89 MCP tools, jobs for humans and CI, hash-verified snapshots.">
+<meta property="og:image" content="https://brayanprog.github.io/agentpod-releases/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AgentPod — a sealed Linux machine, one per agent.">
+<meta property="og:url" content="https://brayanprog.github.io/agentpod-releases/">
+<meta property="og:site_name" content="AgentPod">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://brayanprog.github.io/agentpod-releases/">
+<meta name="twitter:title" content="AgentPod — a sealed Linux machine, one per agent">
+<meta name="twitter:description" content="A real Linux computer for every agent you run, sealed on your Mac.">
+<meta name="twitter:image" content="https://brayanprog.github.io/agentpod-releases/assets/share.png">
+<meta name="twitter:image:alt" content="AgentPod — a sealed Linux machine, one per agent.">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="instrument.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__row">
+    <a class="brand" href="./" aria-label="AgentPod home">
+      <span class="led" aria-hidden="true"></span>
+      <span class="brand__name">AgentPod</span>
+    </a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#machine">Machine</a>
+      <a href="#interfaces">Interfaces</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#reference">Reference</a>
+    </nav>
+    <div class="top__actions">
+      <span class="ver">v0.1.0</span>
+      <a class="btn" href="https://github.com/Brayanprog/agentpod-releases/releases/latest/download/AgentPod.dmg">Download AgentPod
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="kicker"><span class="kicker__rule" aria-hidden="true"></span>Sealed Linux · Apple silicon</p>
+        <h1>A <em>sealed</em> Linux machine, one per agent<span class="stop">.</span></h1>
+        <p class="lead">AgentPod boots a real Linux computer on your Mac for every agent you run. It has root inside the pod. Your files and keys stay outside it. Agents drive it over MCP; you can drive it from the CLI or the app.</p>
+        <div class="hero__act">
+          <a class="btn" href="https://github.com/Brayanprog/agentpod-releases/releases/latest/download/AgentPod.dmg">Download AgentPod
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4"/></svg>
+          </a>
+          <a class="quiet" href="#machine">See how it is sealed</a>
+        </div>
+        <p class="hero__meta">Free · No account · 289 MB</p>
+      </div>
+
+      <figure class="terminal" aria-label="An AgentPod session: create a pod, run a test command, take a snapshot">
+        <div class="terminal__bar">
+          <span class="terminal__id"><i class="led" aria-hidden="true"></i>agentpod / local</span>
+          <button class="copy" type="button" data-copy="#terminal-code" aria-label="Copy terminal session">copy</button>
+        </div>
+<pre class="terminal__body" id="terminal-code"><code><span class="t-prompt">$</span> agentpod create --name lab --image nano-dev
+<span class="t-out">  lab</span><span class="t-dim">    running    4 vCPU    8 GiB</span>
+
+<span class="t-prompt">$</span> agentpod exec lab -- npm test
+<span class="t-out">  &gt; vitest run</span>
+<span class="t-out">  &#10003; 214 passed</span><span class="t-dim"> (11.6s)</span>
+
+<span class="t-prompt">$</span> agentpod snapshot lab clean
+<span class="t-out">  snapshot clean created</span>
+<span class="t-prompt">$</span> <span class="t-cursor" aria-hidden="true"></span></code></pre>
+        <div class="terminal__foot"><span>local daemon</span><span>unix socket</span></div>
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <dl class="plate">
+        <div><dt>Engine</dt><dd>own VMM on HVF</dd></div>
+        <div><dt>Guest</dt><dd>Linux 6.18 · aarch64</dd></div>
+        <div><dt>Image</dt><dd>nano-dev · 229 MB</dd></div>
+        <div><dt>Control</dt><dd>89 tools over MCP</dd></div>
+        <div><dt>Snapshots</dt><dd>SHA-256 verified</dd></div>
+        <div><dt>Egress</dt><dd>allowlist proxy</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="machine">
+    <div class="wrap">
+      <header class="sechead">
+        <p class="secno">01 / The machine</p>
+        <div class="sechead__main">
+          <h2>Not a container. A computer.</h2>
+          <p class="intro">A pod has its own kernel, its own disk and a network policy that belongs to it. The boundary is the product.</p>
+        </div>
+      </header>
+
+      <div class="machine">
+        <div class="machine__copy">
+          <p class="big">A container shares your kernel. A pod does not.</p>
+          <p>AgentPod boots a Linux kernel on Apple's hypervisor, with a private ext4 disk and an allowlist proxy attached to the pod.</p>
+          <p>Inside, the agent is root. It installs packages, compiles, runs a headless browser, and can break anything it likes. Outside, nothing is mounted: no home directory, no SSH keys, no Keychain, no clipboard.</p>
+          <p class="note">HVF VMM · Virtualization.framework fallback</p>
+        </div>
+
+        <div class="seal" role="group" aria-label="Boundary diagram: host files stay outside the pod">
+          <div class="seal__host">
+            <div class="seal__row"><span class="tag">Your Mac</span><span class="mono">host</span></div>
+            <div class="seal__items"><span>~/code</span><span>~/.ssh</span><span>Keychain</span><span>Desktop</span></div>
+            <p class="seal__note">not mounted · not shared · not readable from the pod</p>
+          </div>
+          <div class="seal__seam" aria-hidden="true"><span class="seal__badge">Sealed boundary</span></div>
+          <div class="seal__pod">
+            <div class="seal__row"><span class="tag tag--light">Pod / lab</span><span class="mono">root@lab</span></div>
+            <div class="seal__items"><span>/work</span><span>own kernel</span><span>own disk</span><span>egress policy</span></div>
+            <p class="seal__note">git · gcc · node · make · headless browser</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="inventory">
+        <div class="inventory__head"><span>Image / nano-dev</span><span>Linux 6.18 · aarch64</span></div>
+        <p class="inventory__list">git 2.54.1 / gcc 15.2.0 / g++ 15.2.0 / make 4.4.1 / node 24.22.3 / npm 11.12.1 / curl / agent-browser / Obscura</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="interfaces">
+    <div class="wrap">
+      <header class="sechead">
+        <p class="secno">02 / Interfaces</p>
+        <div class="sechead__main">
+          <h2>The same machine, however you drive it.</h2>
+          <p class="intro">Every control path ends at the same local daemon on your Mac. The agent reaches your machine only through the tools you expose.</p>
+        </div>
+      </header>
+
+      <ol class="ledger">
+        <li class="ledger__row">
+          <span class="ledger__no">01</span>
+          <h3 class="ledger__name">MCP</h3>
+          <p class="ledger__desc">89 tools over stdio: create pods, run commands, move files, take snapshots, set network policy, drive a headless browser.</p>
+          <code class="ledger__code">agentpod install-harness claude-code</code>
+        </li>
+        <li class="ledger__row">
+          <span class="ledger__no">02</span>
+          <h3 class="ledger__name">Jobs</h3>
+          <p class="ledger__desc">A declarative Kit, one command, a JSON result. Every run starts from the same sealed image, with artifacts copied out.</p>
+          <code class="ledger__code">agentpod job run --kit kits/node-test.json</code>
+        </li>
+        <li class="ledger__row">
+          <span class="ledger__no">03</span>
+          <h3 class="ledger__name">CLI</h3>
+          <p class="ledger__desc">The full control surface, scriptable from your shell. Create, exec, snapshot, restore, inspect. Quiet by default.</p>
+          <code class="ledger__code">agentpod exec lab -- npm test</code>
+        </li>
+        <li class="ledger__row">
+          <span class="ledger__no">04</span>
+          <h3 class="ledger__name">REST</h3>
+          <p class="ledger__desc">An authenticated loopback API for CI and your own tooling. The same jobs, run from anything that speaks HTTP.</p>
+          <code class="ledger__code">POST /v1/jobs</code>
+        </li>
+        <li class="ledger__row">
+          <span class="ledger__no">05</span>
+          <h3 class="ledger__name">App</h3>
+          <p class="ledger__desc">Pods, snapshots, jobs and fork lineage in one native window. Same daemon underneath, for when you want to see it.</p>
+          <code class="ledger__code">AgentPod.app</code>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="jobs">
+    <div class="wrap">
+      <header class="sechead">
+        <p class="secno">03 / Jobs</p>
+        <div class="sechead__main">
+          <h2>A clean machine for one command.</h2>
+          <p class="intro">Jobs are for people and CI, not only agents. A Kit declares the image, CPU, memory, disk and network allowlist. AgentPod boots it, runs the command, copies out artifacts and returns JSON.</p>
+        </div>
+      </header>
+
+      <p class="job-cmd"><span aria-hidden="true">$</span> agentpod job run --kit kits/node-test.json <span class="nowrap">--json</span> <span class="nowrap">--</span> npm test</p>
+
+      <div class="jobs">
+        <figure class="code">
+          <div class="code__bar"><span>kits/node-test.json</span><button class="copy" type="button" data-copy="#kit-code" aria-label="Copy Kit JSON">copy</button></div>
+<pre id="kit-code"><code><span class="p">{</span>
+  <span class="k">"schema"</span><span class="p">:</span> <span class="s">"agentpod/kit/v1"</span><span class="p">,</span>
+  <span class="k">"name"</span><span class="p">:</span> <span class="s">"node-test"</span><span class="p">,</span>
+  <span class="k">"version"</span><span class="p">:</span> <span class="s">"1.0.0"</span><span class="p">,</span>
+  <span class="k">"image"</span><span class="p">:</span> <span class="s">"nano-dev"</span><span class="p">,</span>
+  <span class="k">"cpus"</span><span class="p">:</span> <span class="n">2</span><span class="p">,</span>
+  <span class="k">"memory_mb"</span><span class="p">:</span> <span class="n">2048</span><span class="p">,</span>
+  <span class="k">"disk_gb"</span><span class="p">:</span> <span class="n">8</span><span class="p">,</span>
+  <span class="k">"allowlist"</span><span class="p">:</span> <span class="p">[</span><span class="s">"registry.npmjs.org"</span><span class="p">],</span>
+  <span class="k">"env"</span><span class="p">:</span> <span class="p">{},</span>
+  <span class="k">"credentials"</span><span class="p">:</span> <span class="p">[],</span>
+  <span class="k">"ports"</span><span class="p">:</span> <span class="p">[],</span>
+  <span class="k">"setup"</span><span class="p">:</span> <span class="p">[]</span>
+<span class="p">}</span></code></pre>
+        </figure>
+
+        <figure class="code code--dark">
+          <div class="code__bar"><span>job result / stdout</span><button class="copy" type="button" data-copy="#result-code" aria-label="Copy job result JSON">copy</button></div>
+<pre id="result-code"><code><span class="p">{</span>
+  <span class="k">"pod"</span><span class="p">:</span> <span class="s">"node-test-1795695221"</span><span class="p">,</span>
+  <span class="k">"exit_code"</span><span class="p">:</span> <span class="n">0</span><span class="p">,</span>
+  <span class="k">"stdout"</span><span class="p">:</span> <span class="s">"Tests  214 passed (11.6s)"</span><span class="p">,</span>
+  <span class="k">"stderr"</span><span class="p">:</span> <span class="s">""</span><span class="p">,</span>
+  <span class="k">"artifacts"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="k">"path"</span><span class="p">:</span> <span class="s">"coverage/lcov.info"</span><span class="p">,</span>
+      <span class="k">"sha256"</span><span class="p">:</span> <span class="s">"84abe5c1..."</span>
+    <span class="p">}</span>
+  <span class="p">],</span>
+  <span class="k">"duration_ms"</span><span class="p">:</span> <span class="n">11600</span>
+<span class="p">}</span></code></pre>
+        </figure>
+      </div>
+
+      <div class="kits">
+        <span class="kits__label">Built-in Kits · v1.0.0</span>
+        <ul>
+          <li class="chip">node-test</li>
+          <li class="chip">python-test</li>
+          <li class="chip">rust-test</li>
+          <li class="chip">browser-test</li>
+          <li class="chip">cpp-test</li>
+        </ul>
+        <span class="kits__sign">Ed25519 signed</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reference">
+    <div class="wrap">
+      <header class="sechead">
+        <p class="secno">04 / Reference</p>
+        <div class="sechead__main">
+          <h2>The fine print, up front.</h2>
+          <p class="intro">A small product with sharp edges. Here is what AgentPod does, what it asks of your Mac, and what it does not do yet.</p>
+        </div>
+      </header>
+
+      <dl class="ref">
+        <div>
+          <dt>Requirements</dt>
+          <dd>Apple silicon Mac. Intel hosts are not supported. Each pod gets its own Linux kernel and disk; memory is set per pod, 2 GB in the built-in Kits.</dd>
+        </div>
+        <div>
+          <dt>Install</dt>
+          <dd>Open the DMG and drag AgentPod to Applications. The app ships the daemon, CLI, MCP server and guest image; there is nothing else to install.</dd>
+        </div>
+        <div>
+          <dt>Signing</dt>
+          <dd>The current build is ad-hoc signed, not notarized. If macOS blocks the first launch, allow it under System Settings &rarr; Privacy &amp; Security. Auto-update is not shipped yet.</dd>
+        </div>
+        <div>
+          <dt>Storage</dt>
+          <dd>Pods live in <code>~/.agentpod</code>. Snapshots are hash-verified and survive pod destruction. A fork's base snapshot cannot be deleted while the fork exists.</dd>
+        </div>
+        <div>
+          <dt>Network</dt>
+          <dd>Pod egress goes through an allowlist proxy. It permits only listed hosts, and CONNECT is limited to ports 80 and 443. The daemon itself is a local Unix socket.</dd>
+        </div>
+        <div>
+          <dt>Limits</dt>
+          <dd>No nested containers, GPU passthrough, desktop or VNC. Linux and Windows hosts are not productized.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cta" id="download">
+    <div class="wrap cta__grid">
+      <div>
+        <p class="secno">05 / Download</p>
+        <h2>Give your agent its own machine.</h2>
+        <p class="cta__sub">No agent? Run a job in one and keep the result.</p>
+      </div>
+      <div class="cta__act">
+        <a class="btn" href="https://github.com/Brayanprog/agentpod-releases/releases/latest/download/AgentPod.dmg">Download AgentPod
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4"/></svg>
+        </a>
+        <p class="mono-lines">v0.1.0 · 289 MB · Apple silicon<br>
+          <a href="https://github.com/Brayanprog/agentpod-releases/releases/latest/download/SHA256SUMS">SHA-256</a> ·
+          <a href="https://github.com/Brayanprog/agentpod-releases/releases/latest">Release notes</a> ·
+          <a href="https://github.com/Brayanprog/agentpod-releases/releases/latest/download/latest.json">Update feed</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="brand" href="./" aria-label="AgentPod home"><span class="led" aria-hidden="true"></span><span class="brand__name">AgentPod</span></a>
+        <p>Sealed Linux machines for agents, on macOS. Local by construction.</p>
+      </div>
+      <nav class="foot__col" aria-label="Product">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#machine">The machine</a></li>
+          <li><a href="#interfaces">Interfaces</a></li>
+          <li><a href="#jobs">Jobs</a></li>
+          <li><a href="#reference">Reference</a></li>
+        </ul>
+      </nav>
+      <nav class="foot__col" aria-label="Release">
+        <h4>Release</h4>
+        <ul>
+          <li><a href="https://github.com/Brayanprog/agentpod-releases/releases/latest/download/AgentPod.dmg">Download 0.1.0</a></li>
+          <li><a href="https://github.com/Brayanprog/agentpod-releases/releases/latest">Release notes</a></li>
+          <li><a href="https://github.com/Brayanprog/agentpod-releases/releases/latest/download/SHA256SUMS">Checksums</a></li>
+          <li><a href="https://github.com/Brayanprog/agentpod-releases/releases/latest/download/latest.json">Update feed</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot__legal">
+      <span>&copy; 2026 AgentPod</span>
+      <span>Apple silicon · macOS</span>
+      <span>v0.1.0</span>
+    </div>
+  </div>
+</footer>
+
+<script src="instrument.js" defer></script>
+</body>
+</html>

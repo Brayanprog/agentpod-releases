@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+  body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 58px 64px 46px;
+    background: #F6F4EF;
+    color: #1B1B18;
+    font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+  }
+  .frame { position: absolute; inset: 22px; border: 1px solid #D9D5CB; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 31px; font-weight: 600; letter-spacing: -.01em; }
+  .led { width: 9px; height: 9px; background: #1F6B55; }
+  .meta { font: 500 11px/1 "SF Mono", Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: #6F6D65; }
+  h1 { max-width: 1010px; margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 96px; font-weight: 400; line-height: .98; letter-spacing: -.035em; }
+  h1 em { font-style: italic; }
+  .stop { color: #1F6B55; }
+  .tag { max-width: 630px; margin: 24px 0 0; font-size: 18px; line-height: 1.5; color: #3A3933; }
+  .bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-top: 20px; border-top: 1px solid #D9D5CB; }
+  .bottom span { font: 500 11px/1.4 "SF Mono", Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .spec { color: #1F6B55; }
+  .url { color: #6F6D65; }
+</style>
+</head>
+<body>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="top">
+    <div class="brand"><span class="led" aria-hidden="true"></span>AgentPod</div>
+    <div class="meta">Sealed Linux · Apple silicon</div>
+  </div>
+  <div>
+    <h1>A <em>sealed</em> Linux machine, one per agent<span class="stop">.</span></h1>
+    <p class="tag">A real Linux computer for every agent you run. Root inside the pod; your files and keys outside it.</p>
+  </div>
+  <div class="bottom">
+    <span class="spec">89 MCP tools · one-shot jobs · local snapshots</span>
+    <span class="url">v0.1.0 · 289 MB</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#F6F4EF"/>
+  <rect x="0.5" y="0.5" width="63" height="63" fill="none" stroke="#1B1B18"/>
+  <text x="31" y="45" text-anchor="middle" font-family="Iowan Old Style, Palatino, Georgia, serif" font-size="42" fill="#1B1B18">A</text>
+  <rect x="48" y="48" width="7" height="7" fill="#1F6B55"/>
+</svg>
