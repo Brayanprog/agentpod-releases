@@ -1,0 +1,17 @@
+[
+  {
+    "check": "one-section",
+    "target": "section#how > div.wrap > div.grid.cards-3 > article.card:nth-of-type(1)",
+    "reason": "The three-card grid is the section's content, not a separate ground band."
+  },
+  {
+    "check": "container-edges",
+    "target": "section#jobs > div.mo-lc__stage",
+    "reason": "The stage is the skill-provided line-carries-colour moment layer, inset by design."
+  },
+  {
+    "check": "container-edges",
+    "target": "div.wrap > div.grid.cards-3 > article.card:nth-of-type(1) > h3",
+    "reason": "Card text follows the system card padding, which the checker reads as off-line."
+  }
+]
